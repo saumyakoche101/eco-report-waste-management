@@ -146,10 +146,7 @@ button { cursor: pointer; font-family: 'DM Sans', sans-serif; border: none; }
 .auth-headline em { font-style: normal; color: var(--green-light); }
 .auth-sub { font-size: 1rem; opacity: 0.75; max-width: 380px; line-height: 1.6; margin-bottom: 2.5rem; }
 
-.auth-stats { display: flex; gap: 2rem; }
-.stat { display: flex; flex-direction: column; }
-.stat-num { font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800; color: var(--green-light); }
-.stat-label { font-size: 0.78rem; opacity: 0.65; margin-top: 2px; }
+
 
 /* Auth Right */
 .auth-right {
