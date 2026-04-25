@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 </head>
 <body>
-
+ 
 <!-- ===== AUTH SCREEN ===== -->
 <div id="authScreen" class="screen active">
   <div class="auth-bg">
@@ -17,7 +17,7 @@
     <div class="auth-blob b2"></div>
     <div class="auth-blob b3"></div>
   </div>
-
+ 
   <div class="auth-container">
     <!-- Left Panel -->
     <div class="auth-left">
@@ -27,20 +27,16 @@
       </div>
       <h1 class="auth-headline">A Cleaner <br/><em>Tomorrow</em><br/>Starts Now.</h1>
       <p class="auth-sub">Report waste, track collection, earn eco-points and help build a sustainable community.</p>
-      <div class="auth-stats">
-        <div class="stat"><span class="stat-num">1.2K+</span><span class="stat-label">Reports Filed</span></div>
-        <div class="stat"><span class="stat-num">480+</span><span class="stat-label">Tons Recycled</span></div>
-        <div class="stat"><span class="stat-num">3.8K+</span><span class="stat-label">Eco Points Earned</span></div>
-      </div>
+ 
     </div>
-
+ 
     <!-- Right Panel: Login / Register tabs -->
     <div class="auth-right">
       <div class="auth-tabs">
         <button class="auth-tab active" id="loginTab" onclick="switchTab('login')">Login</button>
         <button class="auth-tab" id="registerTab" onclick="switchTab('register')">Register</button>
       </div>
-
+ 
       <!-- Login Form -->
       <form id="loginForm" class="auth-form" onsubmit="handleLogin(event)">
         <div class="field-group">
@@ -57,7 +53,7 @@
         <button type="submit" class="btn-primary full-width">Login <i class="fas fa-arrow-right"></i></button>
         <p class="auth-hint">Demo: user@eco.com / pass123 &nbsp;|&nbsp; admin@eco.com / admin123</p>
       </form>
-
+ 
       <!-- Register Form -->
       <form id="registerForm" class="auth-form hidden" onsubmit="handleRegister(event)">
         <div class="field-group">
@@ -81,10 +77,10 @@
     </div>
   </div>
 </div>
-
+ 
 <!-- ===== USER DASHBOARD ===== -->
 <div id="userDashboard" class="screen">
-
+ 
   <!-- Sidebar -->
   <nav class="sidebar" id="sidebar">
     <div class="sidebar-brand">
@@ -102,10 +98,10 @@
     </ul>
     <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
   </nav>
-
+ 
   <!-- Main Content -->
   <main class="main-content">
-
+ 
     <!-- Top Bar -->
     <header class="topbar">
       <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
@@ -114,14 +110,14 @@
         <div class="user-avatar" id="userAvatar">U</div>
       </div>
     </header>
-
+ 
     <!-- SECTION: Dashboard Home -->
     <section id="dashHome" class="dash-section active">
       <div class="section-header">
         <h2 class="welcome-msg">Good day, <span id="userName">User</span> 👋</h2>
         <p class="section-sub">Here's an overview of your waste reporting activity</p>
       </div>
-
+ 
       <!-- Stats Row -->
       <div class="stats-grid">
         <div class="stat-card green"><div class="stat-icon"><i class="fas fa-file-alt"></i></div><div><p class="sc-num" id="totalReports">0</p><p class="sc-label">Total Reports</p></div></div>
@@ -129,7 +125,7 @@
         <div class="stat-card earth"><div class="stat-icon"><i class="fas fa-recycle"></i></div><div><p class="sc-num" id="resolvedReports">0</p><p class="sc-label">Resolved</p></div></div>
         <div class="stat-card gold"><div class="stat-icon"><i class="fas fa-star"></i></div><div><p class="sc-num" id="userPoints">0</p><p class="sc-label">Eco Points</p></div></div>
       </div>
-
+ 
       <!-- Location Card -->
       <div class="card location-card">
         <div class="card-header-row">
@@ -154,7 +150,7 @@
         </div>
         <div id="mapIframe" class="map-iframe-wrap hidden"></div>
       </div>
-
+ 
       <!-- Quick Report CTA -->
       <div class="quick-report-cta">
         <div class="cta-text">
@@ -163,7 +159,7 @@
         </div>
         <button class="btn-primary" onclick="showSection('reportWaste')">Report Now <i class="fas fa-arrow-right"></i></button>
       </div>
-
+ 
       <!-- Recent Reports -->
       <div class="card">
         <div class="card-header-row">
@@ -173,21 +169,21 @@
         <div id="recentReportsList" class="report-list"></div>
       </div>
     </section>
-
+ 
     <!-- SECTION: Report Waste Form -->
     <section id="reportWaste" class="dash-section">
       <div class="section-header">
         <h2>Report Waste <span class="badge-pill">+50 pts</span></h2>
         <p class="section-sub">Fill in the details and submit. Our team will handle the rest.</p>
       </div>
-
+ 
       <!-- Emergency Alert -->
       <div class="emergency-banner" id="emergencyBanner" onclick="toggleEmergency()">
         <i class="fas fa-radiation"></i>
         <span>Is this <strong>Hazardous / Emergency</strong> waste? Click here to send an urgent alert!</span>
         <i class="fas fa-chevron-right"></i>
       </div>
-
+ 
       <form class="report-form card" onsubmit="submitReport(event)">
         <!-- Waste Type -->
         <div class="field-group">
@@ -200,7 +196,7 @@
             <label class="waste-chip"><input type="radio" name="wasteType" value="Mixed"/><span><i class="fas fa-layer-group"></i>Mixed</span></label>
           </div>
         </div>
-
+ 
         <!-- Quantity -->
         <div class="field-group">
           <label class="field-label">Estimated Quantity <span class="req">*</span></label>
@@ -210,7 +206,7 @@
             <label class="qty-chip"><input type="radio" name="quantity" value="Large"/><span><i class="fas fa-truck-loading"></i> Large<small>> 20 kg</small></span></label>
           </div>
         </div>
-
+ 
         <!-- Location in form -->
         <div class="field-group">
           <label class="field-label">Location <span class="req">*</span></label>
@@ -220,13 +216,13 @@
           </div>
           <button type="button" class="btn-outline sm mt-6" onclick="getGPSLocation(true)"><i class="fas fa-crosshairs"></i> Use Current Location</button>
         </div>
-
+ 
         <!-- Description -->
         <div class="field-group">
           <label class="field-label">Description</label>
           <textarea id="reportDesc" rows="3" placeholder="Describe the waste situation briefly…"></textarea>
         </div>
-
+ 
         <!-- Photo Upload -->
         <div class="field-group">
           <label class="field-label">Photo Evidence</label>
@@ -251,13 +247,13 @@
             <canvas id="cameraCanvas" hidden></canvas>
           </div>
         </div>
-
+ 
         <button type="submit" class="btn-primary full-width lg-btn">
           <i class="fas fa-paper-plane"></i> Submit Report
         </button>
       </form>
     </section>
-
+ 
     <!-- SECTION: My Reports -->
     <section id="myReports" class="dash-section">
       <div class="section-header">
@@ -273,7 +269,7 @@
       </div>
       <div id="allReportsList" class="reports-grid"></div>
     </section>
-
+ 
     <!-- SECTION: Eco Points -->
     <section id="ecoPoints" class="dash-section">
       <div class="section-header">
@@ -306,7 +302,7 @@
         </ul>
       </div>
     </section>
-
+ 
     <!-- SECTION: Awareness -->
     <section id="awareness" class="dash-section">
       <div class="section-header">
@@ -335,7 +331,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- SECTION: Contact -->
     <section id="contact" class="dash-section">
       <div class="section-header">
@@ -359,7 +355,7 @@
         </form>
       </div>
     </section>
-
+ 
     <!-- SECTION: About -->
     <section id="about" class="dash-section">
       <div class="section-header">
@@ -388,10 +384,10 @@
         </div>
       </div>
     </section>
-
+ 
   </main>
 </div>
-
+ 
 <!-- ===== ADMIN DASHBOARD ===== -->
 <div id="adminDashboard" class="screen">
   <nav class="sidebar admin-sidebar">
@@ -406,7 +402,7 @@
     </ul>
     <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
   </nav>
-
+ 
   <main class="main-content">
     <header class="topbar">
       <button class="menu-toggle" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
@@ -414,7 +410,7 @@
         <div class="admin-badge"><i class="fas fa-shield-halved"></i> Admin</div>
       </div>
     </header>
-
+ 
     <!-- Admin: Overview -->
     <section id="adminHome" class="dash-section active">
       <div class="section-header">
@@ -436,7 +432,7 @@
         </div>
       </div>
     </section>
-
+ 
     <!-- Admin: All Reports -->
     <section id="adminReports" class="dash-section">
       <div class="section-header">
@@ -445,7 +441,7 @@
       </div>
       <div id="adminReportsList" class="admin-table-wrap"></div>
     </section>
-
+ 
     <!-- Admin: Users -->
     <section id="adminUsers" class="dash-section">
       <div class="section-header">
@@ -454,10 +450,10 @@
       </div>
       <div id="adminUsersList" class="admin-table-wrap"></div>
     </section>
-
+ 
   </main>
 </div>
-
+ 
 <!-- ===== CHATBOT ===== -->
 <div class="chatbot-fab" id="chatFab" onclick="toggleChat()">
   <i class="fas fa-robot"></i>
@@ -485,10 +481,10 @@
     <button onclick="sendChatMsg()"><i class="fas fa-paper-plane"></i></button>
   </div>
 </div>
-
+ 
 <!-- ===== TOAST ===== -->
 <div class="toast" id="toast"></div>
-
+ 
 <!-- ===== MODAL ===== -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
   <div class="modal-box" onclick="event.stopPropagation()">
@@ -496,7 +492,8 @@
     <div id="modalContent"></div>
   </div>
 </div>
-
+ 
 <script src="script.js"></script>
 </body>
 </html>
+ 
